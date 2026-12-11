@@ -1248,6 +1248,10 @@
               <input id="asModel" type="text" placeholder="예: 삼성 스탠드 / LG 벽걸이" />
             </div>
             <div class="field field-full">
+              <label for="asErrorCode">에러코드 (표시된 경우)</label>
+              <input id="asErrorCode" type="text" placeholder="예: C101, CH05, E1 (모르시면 비워두세요)" />
+            </div>
+            <div class="field field-full">
               <label for="asNote">상세 증상</label>
               <textarea id="asNote" rows="2" placeholder="언제부터 어떤 증상이 있는지 간단히 적어주세요."></textarea>
             </div>
@@ -1518,18 +1522,20 @@
       const phone = document.getElementById('asPhone').value.trim();
       const region = document.getElementById('asRegion').value.trim();
       const model = document.getElementById('asModel').value.trim();
+      const errorCode = document.getElementById('asErrorCode').value.trim();
       const note = document.getElementById('asNote').value.trim();
       const symptoms = Array.from(selectedSymptoms).join(', ') || '일반 점검';
+      const errorText = errorCode ? ` · 에러코드: ${errorCode}` : '';
       const locText = asLoc ? ` · 실외기: ${asLoc}` : '';
       const photoText = photoBuckets.as.length ? ` · 사진 ${photoBuckets.as.length}장` : '';
 
       localStorage.setItem('last_as_preview', JSON.stringify({
-        name, phone, region, model, symptoms, outdoorLoc: asLoc, photoCount: photoBuckets.as.length
+        name, phone, region, model, errorCode, symptoms, outdoorLoc: asLoc, photoCount: photoBuckets.as.length
       }));
 
-      const smsBody = encodeURIComponent(`[깨끗한 바람 A/S 접수]\n성함: ${name}\n연락처: ${phone}\n지역: ${region}\n증상: ${symptoms}${model ? '\n기종: ' + model : ''}${asLoc ? '\n실외기: ' + asLoc : ''}${note ? '\n상세: ' + note : ''}`);
+      const smsBody = encodeURIComponent(`[깨끗한 바람 A/S 접수]\n성함: ${name}\n연락처: ${phone}\n지역: ${region}\n증상: ${symptoms}${model ? '\n기종: ' + model : ''}${errorCode ? '\n에러코드: ' + errorCode : ''}${asLoc ? '\n실외기: ' + asLoc : ''}${note ? '\n상세: ' + note : ''}`);
       const done = document.getElementById('asFormDone');
-      done.innerHTML = `<strong>${name}님, A/S 접수 내용이 정리되었습니다!</strong><br />증상: ${symptoms}${model ? ' · ' + model : ''}${locText}${photoText} · ${region}<br /><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="sms:010-4117-5900?body=${smsBody}" class="btn btn-primary" style="flex:1; min-width:160px; padding:10px 12px; font-size:0.88rem; text-align:center;">💬 문자로 바로 접수하기</a><a href="tel:010-4117-5900" class="btn btn-outline" style="flex:1; min-width:120px; padding:10px 12px; font-size:0.88rem; text-align:center;">📞 바로 전화하기</a></div>`;
+      done.innerHTML = `<strong>${name}님, A/S 접수 내용이 정리되었습니다!</strong><br />증상: ${symptoms}${model ? ' · ' + model : ''}${errorText}${locText}${photoText} · ${region}<br /><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="sms:010-4117-5900?body=${smsBody}" class="btn btn-primary" style="flex:1; min-width:160px; padding:10px 12px; font-size:0.88rem; text-align:center;">💬 문자로 바로 접수하기</a><a href="tel:010-4117-5900" class="btn btn-outline" style="flex:1; min-width:120px; padding:10px 12px; font-size:0.88rem; text-align:center;">📞 바로 전화하기</a></div>`;
       done.classList.add('show');
     });
 
