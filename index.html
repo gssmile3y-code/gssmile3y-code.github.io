@@ -1287,6 +1287,7 @@
       { id: 'sys4', cat: 'ac', name: '천장형 시스템 (4way)', desc: '사무실·매장 4방향 대형', price: 150000, countAsAc: true },
       { id: 'ac_check', cat: 'ac', name: '에어컨 간단점검', desc: '냉방 성능·누수·배수 상태 기본 점검', price: 0, freeLabel: '무료', countAsAc: false },
       { id: 'ac_gas', cat: 'ac', name: '에어컨 냉매충전', desc: '냉매 압력 점검 및 보충', price: 150000, countAsAc: false },
+      { id: 'ac_multi_consult', cat: 'ac', name: '여러 대 전화상담으로 견적 결정', desc: '대량·혼합 설치 환경 맞춤 상담 후 견적 안내 (010-4117-5900)', price: 0, consultOnly: true, countAsAc: false },
       { id: 'washer_top', cat: 'washer', name: '통돌이 세탁기', desc: '세탁조·거름망 완전 분해 고압 세척', origPrice: 150000, price: 120000, countAsAc: false },
       { id: 'washer_drum1', cat: 'washer', name: '드럼 세탁기 (1단)', desc: '일반 드럼 세탁기 완전 분해 살균 세척', price: 180000, countAsAc: false },
       { id: 'washer_drum2', cat: 'washer', name: '드럼 세탁기 (2단)', desc: '워시타워·건조기/미니워시 결합형 2단', price: 220000, countAsAc: false },
@@ -1340,7 +1341,9 @@
       const card = document.createElement('div');
       card.className = 'item-card' + (qty > 0 ? ' active' : '');
       let priceHtml = formatWon(item.price);
-      if (item.freeLabel) {
+      if (item.consultOnly) {
+        priceHtml = `<span style="color:var(--primary);">전화상담 후 결정</span>`;
+      } else if (item.freeLabel) {
         priceHtml = `<span style="color:var(--accent);">${item.freeLabel} (0원)</span>`;
       } else if (item.origPrice) {
         priceHtml = `<span class="item-price-orig">${formatWon(item.origPrice)}</span>${formatWon(item.price)}<span class="sale-badge">할인가</span>`;
@@ -1378,6 +1381,7 @@
       let washerSubtotal = 0;
       let acCount = 0;
       let hasAnyAc = false;
+      const hasMultiConsult = (counts['ac_multi_consult'] || 0) > 0;
       const parts = [];
       ITEMS.forEach(item => {
         const q = counts[item.id] || 0;
@@ -1389,7 +1393,7 @@
             washerSubtotal += item.price * q;
           }
           if (item.countAsAc) acCount += q * (item.acUnits || 1);
-          parts.push(`${item.name} ${q}대`);
+          parts.push(item.consultOnly ? item.name : `${item.name} ${q}대`);
         }
       });
 
@@ -1417,8 +1421,17 @@
       } else {
         discountRow.style.display = 'none';
       }
-      document.getElementById('totalPrice').textContent = formatWon(total);
-      document.getElementById('stickyTotal').textContent = formatWon(total);
+      let totalText = formatWon(total);
+      let stickyText = formatWon(total);
+      if (hasMultiConsult && total === 0) {
+        totalText = '전화상담 후 결정';
+        stickyText = '전화상담 후 결정';
+      } else if (hasMultiConsult && total > 0) {
+        totalText = formatWon(total) + ' + 전화상담 협의';
+        stickyText = formatWon(total) + ' (상담협의)';
+      }
+      document.getElementById('totalPrice').textContent = totalText;
+      document.getElementById('stickyTotal').textContent = stickyText;
     }
 
     document.getElementById('locPills').addEventListener('click', (e) => {
