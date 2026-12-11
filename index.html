@@ -1191,7 +1191,7 @@
             <textarea id="custNote" rows="2" placeholder="에어컨 모델이나 주차 여부 등 전달하실 내용을 적어주세요."></textarea>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary">세척 예약 접수하기</button>
+        <button type="submit" class="btn btn-primary">작성 내용 문자로 바로 보내기</button>
         <div class="form-done" id="formDone"></div>
       </form>
     </section>
@@ -1258,7 +1258,7 @@
               <textarea id="asNote" rows="2" placeholder="언제부터 어떤 증상이 있는지 간단히 적어주세요."></textarea>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary">A/S 접수하기</button>
+          <button type="submit" class="btn btn-primary">A/S 내용 문자로 바로 보내기</button>
           <div class="form-done" id="asFormDone"></div>
         </form>
       </section>
@@ -1317,7 +1317,7 @@
               <textarea id="eduNote" rows="2" placeholder="궁금한 점이나 현재 경력/준비 상황을 적어주시면 맞춤 안내해 드립니다."></textarea>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary">교육 상담 신청하기</button>
+          <button type="submit" class="btn btn-primary">교육 상담 문자로 바로 보내기</button>
           <div class="form-done" id="eduFormDone"></div>
         </form>
       </section>
@@ -1595,6 +1595,7 @@
       const done = document.getElementById('asFormDone');
       done.innerHTML = `<strong>${name}님, A/S 접수 내용이 정리되었습니다!</strong><br />증상: ${symptoms}${model ? ' · ' + model : ''}${errorText}${locText}${photoText} · ${region}<br /><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="sms:010-4117-5900?body=${smsBody}" class="btn btn-primary" style="flex:1; min-width:160px; padding:10px 12px; font-size:0.88rem; text-align:center;">💬 문자로 바로 접수하기</a><a href="tel:010-4117-5900" class="btn btn-outline" style="flex:1; min-width:120px; padding:10px 12px; font-size:0.88rem; text-align:center;">📞 바로 전화하기</a></div>`;
       done.classList.add('show');
+      window.location.href = `sms:010-4117-5900?body=${smsBody}`;
     });
 
     const selectedCourses = new Set();
@@ -1628,6 +1629,7 @@
       const done = document.getElementById('eduFormDone');
       done.innerHTML = `<strong>${name}님, 교육 상담 내용이 정리되었습니다!</strong><br />과정: ${courses}${region ? ' · ' + region : ''}${schedule ? ' · ' + schedule : ''}<br /><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="sms:010-4117-5900?body=${smsBody}" class="btn btn-primary" style="flex:1; min-width:160px; padding:10px 12px; font-size:0.88rem; text-align:center;">💬 문자로 바로 신청하기</a><a href="tel:010-4117-5900" class="btn btn-outline" style="flex:1; min-width:120px; padding:10px 12px; font-size:0.88rem; text-align:center;">📞 바로 전화하기</a></div>`;
       done.classList.add('show');
+      window.location.href = `sms:010-4117-5900?body=${smsBody}`;
     });
 
     [acGrid, washerGrid, mattressGrid].forEach(grid => {
@@ -1677,6 +1679,7 @@
       const done = document.getElementById('formDone');
       done.innerHTML = `<strong>${name}님, 예약 문의 내용이 정리되었습니다!</strong><br />선택 내역: ${items} (${total})${locText}${photoText} · ${region} · ${date}<br /><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="sms:010-4117-5900?body=${smsBody}" class="btn btn-primary" style="flex:1; min-width:160px; padding:10px 12px; font-size:0.88rem; text-align:center;">💬 문자로 바로 접수하기</a><a href="tel:010-4117-5900" class="btn btn-outline" style="flex:1; min-width:120px; padding:10px 12px; font-size:0.88rem; text-align:center;">📞 바로 전화하기</a></div>`;
       done.classList.add('show');
+      window.location.href = `sms:010-4117-5900?body=${smsBody}`;
     });
 
     renderCalc();
