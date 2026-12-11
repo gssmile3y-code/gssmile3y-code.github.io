@@ -648,11 +648,6 @@
       color: var(--text-muted);
     }
 
-    .summary-row.discount {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
     .summary-total {
       display: flex;
       justify-content: space-between;
@@ -1008,7 +1003,7 @@
       <h2 class="section-title">투명한 정찰제 견적 계산</h2>
       <p class="section-sub">에어컨과 세탁기 대수를 선택하시면 예상 금액이 바로 계산됩니다.</p>
 
-      <div class="calc-group-title">에어컨 완전 분해 세척 · 점검 <span style="font-size:0.8rem; font-weight:600; color:var(--accent);">2대 이상 10% 할인</span></div>
+      <div class="calc-group-title">에어컨 완전 분해 세척 · 점검</div>
       <div class="calc-grid" id="acGrid"></div>
 
       <div class="outdoor-box" id="outdoorBox" style="display:none;">
@@ -1056,10 +1051,6 @@
         <div class="summary-row" id="summaryLocRow" style="display:none;">
           <span>실외기 위치</span>
           <span id="summaryLoc">미선택</span>
-        </div>
-        <div class="summary-row discount" id="discountRow" style="display:none;">
-          <span>에어컨 다대 할인 (2대 이상 10%)</span>
-          <span id="discountAmount">-0원</span>
         </div>
         <div class="summary-total">
           <span>총 예상 금액</span>
@@ -1126,7 +1117,7 @@
             <span>경기 성남시 · 시스템 4way</span>
             <span class="stars">★★★★★</span>
           </div>
-          <p>“사무실 천장형 3대 맡겼는데 다대 할인도 적용되고 시간 맞춰 정확하게 끝내주셔서 만족합니다.”</p>
+          <p>“사무실 천장형 여러 대 맡겼는데 전화 상담으로 깔끔하게 조율해 주시고 시간 맞춰 정확하게 끝내주셔서 만족합니다.”</p>
         </div>
         <div class="review-card">
           <div class="review-top">
@@ -1414,17 +1405,9 @@
         btn.classList.toggle('active', btn.dataset.loc === selectedLoc);
       });
 
-      const discount = acCount >= 2 ? Math.round(acSubtotal * 0.1) : 0;
-      const total = acSubtotal + washerSubtotal - discount;
+      const total = acSubtotal + washerSubtotal;
 
       document.getElementById('summaryItems').textContent = parts.length ? parts.join(', ') : '선택된 항목 없음';
-      const discountRow = document.getElementById('discountRow');
-      if (discount > 0) {
-        discountRow.style.display = 'flex';
-        document.getElementById('discountAmount').textContent = '-' + formatWon(discount);
-      } else {
-        discountRow.style.display = 'none';
-      }
       let totalText = formatWon(total);
       let stickyText = formatWon(total);
       if (hasMultiConsult && total === 0) {
