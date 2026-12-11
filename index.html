@@ -290,12 +290,18 @@
       color: var(--text-muted);
     }
 
-    /* Main Mode Switcher (세척 vs A/S) */
+    /* Main Mode Switcher (세척 vs A/S vs 교육) */
     .mode-split {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-top: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-split {
+        grid-template-columns: 1fr;
+      }
     }
 
     .mode-card {
@@ -995,6 +1001,11 @@
           <h3>에어컨 A/S · 수리 접수</h3>
           <p>간단점검 무료 · 냉매충전 · 누수·고장 수리</p>
         </button>
+        <button type="button" class="mode-card" id="tabEduBtn" data-mode="edu">
+          <span class="mode-tag">PART 03</span>
+          <h3>에어컨 세척 교육</h3>
+          <p>완전 분해 세척 실무 · 현장 실습 · 창업 상담</p>
+        </button>
       </div>
     </section>
 
@@ -1253,6 +1264,65 @@
       </section>
     </div>
 
+    <div id="eduSection" style="display:none;">
+      <section id="eduBooking">
+        <h2 class="section-title">에어컨 세척 교육 · 창업 상담</h2>
+        <p class="section-sub">현장 노하우가 담긴 완전 분해 세척 실무 교육 과정을 안내해 드립니다.</p>
+
+        <div class="reviews-grid" style="margin-bottom:20px;">
+          <div class="review-card">
+            <strong style="display:block; margin-bottom:6px; font-size:0.95rem;">🔧 기종별 완전 분해·조립</strong>
+            <p style="margin:0;">벽걸이·스탠드·천장형(1way/4way) 분해 순서와 배선·기판 보호, 누수 방지 마감까지 실습합니다.</p>
+          </div>
+          <div class="review-card">
+            <strong style="display:block; margin-bottom:6px; font-size:0.95rem;">💧 고압 세척 · 장비 세팅</strong>
+            <p style="margin:0;">친환경 약품 도포, 보양 작업, 고압 세척 노하우와 실전 장비·공구 구성을 안내합니다.</p>
+          </div>
+          <div class="review-card">
+            <strong style="display:block; margin-bottom:6px; font-size:0.95rem;">📈 현장 동행 · 창업 지원</strong>
+            <p style="margin:0;">수료 후 현장 동행 실습, 고객 응대·견적 산출, 마케팅 및 A/S 대처 노하우까지 함께합니다.</p>
+          </div>
+        </div>
+
+        <form class="form-card" id="eduForm">
+          <div class="field" style="margin-bottom:14px;">
+            <label>관심 교육 과정 (선택)</label>
+            <div class="symptom-pills" id="eduCoursePills">
+              <button type="button" class="symptom-pill" data-course="원데이 체험 · 기초 과정">원데이 체험 · 기초</button>
+              <button type="button" class="symptom-pill" data-course="에어컨 분해 세척 실무 과정">분해 세척 실무</button>
+              <button type="button" class="symptom-pill" data-course="창업 풀패키지 (장비·현장 포함)">창업 풀패키지</button>
+              <button type="button" class="symptom-pill" data-course="일정 · 수강료 상담">일정 · 수강료 상담</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="eduName">성함</label>
+              <input id="eduName" type="text" placeholder="예: 홍길동" required />
+            </div>
+            <div class="field">
+              <label for="eduPhone">연락처</label>
+              <input id="eduPhone" type="tel" placeholder="예: 010-1234-5678" required />
+            </div>
+            <div class="field">
+              <label for="eduRegion">거주 지역</label>
+              <input id="eduRegion" type="text" placeholder="예: 광주광역시 / 전남 화순" />
+            </div>
+            <div class="field">
+              <label for="eduSchedule">희망 교육 시기</label>
+              <input id="eduSchedule" type="text" placeholder="예: 평일 / 주말 / 빠른 시일 내" />
+            </div>
+            <div class="field field-full">
+              <label for="eduNote">문의 내용</label>
+              <textarea id="eduNote" rows="2" placeholder="궁금한 점이나 현재 경력/준비 상황을 적어주시면 맞춤 안내해 드립니다."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">교육 상담 신청하기</button>
+          <div class="form-done" id="eduFormDone"></div>
+        </form>
+      </section>
+    </div>
+
     <footer>
       <div>깨끗한 바람 (에어컨의 모든 것) · 광주광역시 · 전남 화순군 화순읍 칠충로 116</div>
       <div style="margin-top:4px;">24시간 상담 010-4117-5900 · <a href="https://open.kakao.com/o/gw0HeZFh" target="_blank" rel="noopener">오픈카카오톡 상담</a> · <a href="https://www.youtube.com/@%EA%B9%A8%EB%81%97%ED%95%9C%EB%B0%94%EB%9E%8C" target="_blank" rel="noopener">유튜브 채널</a></div>
@@ -1309,22 +1379,27 @@
 
     const tabCleanBtn = document.getElementById('tabCleanBtn');
     const tabAsBtn = document.getElementById('tabAsBtn');
+    const tabEduBtn = document.getElementById('tabEduBtn');
     const cleanSection = document.getElementById('cleanSection');
     const asSection = document.getElementById('asSection');
+    const eduSection = document.getElementById('eduSection');
     const stickyBar = document.querySelector('.sticky-bar');
 
     function setMode(mode) {
-      const isClean = mode === 'clean';
-      tabCleanBtn.classList.toggle('active', isClean);
-      tabAsBtn.classList.toggle('active', !isClean);
-      cleanSection.style.display = isClean ? 'block' : 'none';
-      asSection.style.display = isClean ? 'none' : 'block';
-      stickyBar.style.display = isClean ? 'block' : 'none';
-      localStorage.setItem('ac_active_mode', mode);
+      const validMode = (mode === 'as' || mode === 'edu') ? mode : 'clean';
+      tabCleanBtn.classList.toggle('active', validMode === 'clean');
+      tabAsBtn.classList.toggle('active', validMode === 'as');
+      tabEduBtn.classList.toggle('active', validMode === 'edu');
+      cleanSection.style.display = validMode === 'clean' ? 'block' : 'none';
+      asSection.style.display = validMode === 'as' ? 'block' : 'none';
+      eduSection.style.display = validMode === 'edu' ? 'block' : 'none';
+      stickyBar.style.display = validMode === 'clean' ? 'block' : 'none';
+      localStorage.setItem('ac_active_mode', validMode);
     }
 
     tabCleanBtn.addEventListener('click', () => setMode('clean'));
     tabAsBtn.addEventListener('click', () => setMode('as'));
+    tabEduBtn.addEventListener('click', () => setMode('edu'));
     setMode(localStorage.getItem('ac_active_mode') || 'clean');
 
     function formatWon(n) {
@@ -1519,6 +1594,39 @@
       const smsBody = encodeURIComponent(`[깨끗한 바람 A/S 접수]\n성함: ${name}\n연락처: ${phone}\n지역: ${region}\n증상: ${symptoms}${model ? '\n기종: ' + model : ''}${errorCode ? '\n에러코드: ' + errorCode : ''}${asLoc ? '\n실외기: ' + asLoc : ''}${note ? '\n상세: ' + note : ''}`);
       const done = document.getElementById('asFormDone');
       done.innerHTML = `<strong>${name}님, A/S 접수 내용이 정리되었습니다!</strong><br />증상: ${symptoms}${model ? ' · ' + model : ''}${errorText}${locText}${photoText} · ${region}<br /><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="sms:010-4117-5900?body=${smsBody}" class="btn btn-primary" style="flex:1; min-width:160px; padding:10px 12px; font-size:0.88rem; text-align:center;">💬 문자로 바로 접수하기</a><a href="tel:010-4117-5900" class="btn btn-outline" style="flex:1; min-width:120px; padding:10px 12px; font-size:0.88rem; text-align:center;">📞 바로 전화하기</a></div>`;
+      done.classList.add('show');
+    });
+
+    const selectedCourses = new Set();
+    document.getElementById('eduCoursePills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.symptom-pill');
+      if (!btn) return;
+      const c = btn.dataset.course;
+      if (selectedCourses.has(c)) {
+        selectedCourses.delete(c);
+        btn.classList.remove('active');
+      } else {
+        selectedCourses.add(c);
+        btn.classList.add('active');
+      }
+    });
+
+    document.getElementById('eduForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('eduName').value.trim();
+      const phone = document.getElementById('eduPhone').value.trim();
+      const region = document.getElementById('eduRegion').value.trim();
+      const schedule = document.getElementById('eduSchedule').value.trim();
+      const note = document.getElementById('eduNote').value.trim();
+      const courses = Array.from(selectedCourses).join(', ') || '에어컨 세척 교육 상담';
+
+      localStorage.setItem('last_edu_preview', JSON.stringify({
+        name, phone, region, schedule, courses, note
+      }));
+
+      const smsBody = encodeURIComponent(`[깨끗한 바람 교육 상담]\n성함: ${name}\n연락처: ${phone}\n과정: ${courses}${region ? '\n지역: ' + region : ''}${schedule ? '\n희망 시기: ' + schedule : ''}${note ? '\n문의: ' + note : ''}`);
+      const done = document.getElementById('eduFormDone');
+      done.innerHTML = `<strong>${name}님, 교육 상담 내용이 정리되었습니다!</strong><br />과정: ${courses}${region ? ' · ' + region : ''}${schedule ? ' · ' + schedule : ''}<br /><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="sms:010-4117-5900?body=${smsBody}" class="btn btn-primary" style="flex:1; min-width:160px; padding:10px 12px; font-size:0.88rem; text-align:center;">💬 문자로 바로 신청하기</a><a href="tel:010-4117-5900" class="btn btn-outline" style="flex:1; min-width:120px; padding:10px 12px; font-size:0.88rem; text-align:center;">📞 바로 전화하기</a></div>`;
       done.classList.add('show');
     });
 
