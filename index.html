@@ -1302,8 +1302,8 @@
               <input id="eduPhone" type="tel" placeholder="예: 010-1234-5678" required />
             </div>
             <div class="field">
-              <label for="eduRegion">거주 지역</label>
-              <input id="eduRegion" type="text" placeholder="예: 광주광역시 / 전남 화순" />
+              <label for="eduRegion">주소</label>
+              <input id="eduRegion" type="text" placeholder="예: 광주광역시 서구 ○○로 / 전남 화순읍 ○○" />
             </div>
             <div class="field">
               <label for="eduSchedule">희망 교육 시기</label>
@@ -1636,7 +1636,7 @@
         name, phone, region, schedule, courses, note
       }));
 
-      const smsBody = encodeURIComponent(`[깨끗한 바람 교육 상담]\n성함: ${name}\n연락처: ${phone}\n과정: ${courses}${region ? '\n지역: ' + region : ''}${schedule ? '\n희망 시기: ' + schedule : ''}${note ? '\n문의: ' + note : ''}`);
+      const smsBody = encodeURIComponent(`[깨끗한 바람 교육 상담]\n성함: ${name}\n연락처: ${phone}\n과정: ${courses}${region ? '\n주소: ' + region : ''}${schedule ? '\n희망 시기: ' + schedule : ''}${note ? '\n문의: ' + note : ''}`);
       const done = document.getElementById('eduFormDone');
       done.innerHTML = `<strong>${name}님, 교육 상담 내용이 정리되었습니다!</strong><br />과정: ${courses}${region ? ' · ' + region : ''}${schedule ? ' · ' + schedule : ''}<br /><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="sms:010-4117-5900?body=${smsBody}" class="btn btn-primary" style="flex:1; min-width:160px; padding:10px 12px; font-size:0.88rem; text-align:center;">💬 문자로 바로 신청하기</a><a href="tel:010-4117-5900" class="btn btn-outline" style="flex:1; min-width:120px; padding:10px 12px; font-size:0.88rem; text-align:center;">📞 바로 전화하기</a></div>`;
       done.classList.add('show');
