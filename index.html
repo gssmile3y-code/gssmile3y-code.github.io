@@ -1003,6 +1003,7 @@
           <p>완전 분해 세척 실무 · 현장 실습 · 창업 상담</p>
         </button>
       </div>
+      <button type="button" id="mattressQuickBtn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px 18px;border-radius:14px;background:linear-gradient(135deg,#0d9488,#0f766e);color:#ffffff;font-family:inherit;font-weight:800;font-size:0.96rem;border:none;cursor:pointer;box-shadow:0 6px 16px rgba(13,148,136,0.2);">🛏️ 매트리스케어 무상체험 바로가기 ›</button>
     </section>
 
     <div id="cleanSection">
@@ -1047,7 +1048,7 @@
       <div class="calc-group-title">세탁기 완전 분해 세척 <span style="font-size:0.8rem; font-weight:600; color:var(--primary);">통돌이 · 드럼 1단 / 2단</span></div>
       <div class="calc-grid" id="washerGrid"></div>
 
-      <div class="calc-group-title">매트리스 케어 <span style="font-size:0.8rem; font-weight:600; color:var(--accent);">무상체험 이벤트</span></div>
+      <div class="calc-group-title" id="mattressAnchor">매트리스 케어 <span style="font-size:0.8rem; font-weight:600; color:var(--accent);">무상체험 이벤트</span></div>
       <div class="calc-grid" id="mattressGrid"></div>
 
       <div class="quote-summary">
@@ -1397,6 +1398,19 @@
     tabCleanBtn.addEventListener('click', () => setMode('clean'));
     tabAsBtn.addEventListener('click', () => setMode('as'));
     tabEduBtn.addEventListener('click', () => setMode('edu'));
+    const mattressQuickBtn = document.getElementById('mattressQuickBtn');
+    if (mattressQuickBtn) {
+      mattressQuickBtn.addEventListener('click', () => {
+        setMode('clean');
+        if ((counts['mattress_free'] || 0) === 0) {
+          counts['mattress_free'] = 1;
+          localStorage.setItem('ac_qty_mattress_free', '1');
+          renderCalc();
+        }
+        const anchor = document.getElementById('mattressAnchor');
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
     setMode(localStorage.getItem('ac_active_mode') || 'clean');
 
     function formatWon(n) {
