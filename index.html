@@ -1720,16 +1720,9 @@
     }
     function fallbackShare(btn, full) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(full).then(function() {
-          var orig = btn.textContent;
-          btn.textContent = '✅ 링크 복사 완료! 카톡·문자에 붙여넣기 하세요';
-          setTimeout(function() { btn.textContent = orig; }, 3000);
-        }).catch(function() {
-          window.location.href = 'sms:?body=' + encodeURIComponent(full);
-        });
-      } else {
-        window.location.href = 'sms:?body=' + encodeURIComponent(full);
+        try { navigator.clipboard.writeText(full).catch(function() {}); } catch (e) {}
       }
+      window.location.href = 'sms:?body=' + encodeURIComponent(full);
     }
     function shareMattress(btn) {
       var title = '깨끗한 바람 · 매트리스케어 무상체험';
