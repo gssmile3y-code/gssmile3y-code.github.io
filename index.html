@@ -1004,7 +1004,7 @@
         </button>
       </div>
       <button type="button" id="mattressQuickBtn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px 18px;border-radius:14px;background:linear-gradient(135deg,#0d9488,#0f766e);color:#ffffff;font-family:inherit;font-weight:800;font-size:0.96rem;border:none;cursor:pointer;box-shadow:0 6px 16px rgba(13,148,136,0.2);">🛏️ 매트리스케어 무상체험 바로가기 ›</button>
-      <a id="recommendQuickBtn" href="sms:?body=%EA%B9%A8%EB%81%97%ED%95%9C%20%EB%B0%94%EB%9E%8C%20%28%EC%97%90%EC%96%B4%EC%BB%A8%EC%9D%98%20%EB%AA%A8%EB%93%A0%20%EA%B2%83%29%20%EC%B6%94%EC%B2%9C%ED%95%B4%EC%9A%94%21%0A%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fgssmile3y-code.github.io%2F%0A%EB%AC%B8%EC%9D%98%3A%20010-4117-5900" onclick="try{navigator.clipboard&&navigator.clipboard.writeText('깨끗한 바람 (에어컨의 모든 것) 추천해요!\n홈페이지: https://gssmile3y-code.github.io/\n문의: 010-4117-5900')}catch(e){}" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px 18px;border-radius:14px;background:#ffffff;border:1.5px solid #0284c7;color:#0369a1;font-family:inherit;font-weight:800;font-size:0.94rem;text-decoration:none;box-sizing:border-box;">💌 지인에게 추천하기 (문자로 링크 보내기)</a>
+      <button type="button" id="recommendQuickBtn" onclick="shareCleanwind(this)" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px 18px;border-radius:14px;background:#ffffff;border:1.5px solid #0284c7;color:#0369a1;font-family:inherit;font-weight:800;font-size:0.94rem;cursor:pointer;box-sizing:border-box;">🔗 공유하기 (카톡 · 문자)</button>
     </section>
 
     <div id="cleanSection">
@@ -1322,9 +1322,9 @@
     </div>
 
     <section style="margin-top:18px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd;text-align:center;">
-      <div style="font-weight:800;font-size:1rem;color:#0c4a6e;">지인에게 깨끗한 바람을 추천해 보세요</div>
-      <div style="font-size:0.86rem;color:#0369a1;margin-top:4px;">누르면 문자 메시지에 홈페이지 링크가 바로 담겨 열립니다.</div>
-      <a href="sms:?body=%EA%B9%A8%EB%81%97%ED%95%9C%20%EB%B0%94%EB%9E%8C%20%28%EC%97%90%EC%96%B4%EC%BB%A8%EC%9D%98%20%EB%AA%A8%EB%93%A0%20%EA%B2%83%29%20%EC%B6%94%EC%B2%9C%ED%95%B4%EC%9A%94%21%0A%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fgssmile3y-code.github.io%2F%0A%EB%AC%B8%EC%9D%98%3A%20010-4117-5900" onclick="try{navigator.clipboard&&navigator.clipboard.writeText('깨끗한 바람 (에어컨의 모든 것) 추천해요!\n홈페이지: https://gssmile3y-code.github.io/\n문의: 010-4117-5900')}catch(e){}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:11px 22px;border-radius:12px;background:#0284c7;color:#ffffff;font-weight:800;font-size:0.92rem;text-decoration:none;">💌 지인에게 문자로 추천하기</a>
+      <div style="font-weight:800;font-size:1rem;color:#0c4a6e;">지인에게 깨끗한 바람을 공유해 보세요</div>
+      <div style="font-size:0.86rem;color:#0369a1;margin-top:4px;">누르면 카카오톡, 문자 등 원하는 앱으로 바로 보낼 수 있어요.</div>
+      <button type="button" onclick="shareCleanwind(this)" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:11px 22px;border-radius:12px;background:#0284c7;color:#ffffff;font-family:inherit;font-weight:800;font-size:0.92rem;border:none;cursor:pointer;">🔗 공유하기 (카톡 · 문자)</button>
     </section>
 
     <footer>
@@ -1701,6 +1701,35 @@
     });
 
     renderCalc();
+  </script>
+  <script>
+    function shareCleanwind(btn) {
+      var title = '깨끗한 바람 (에어컨의 모든 것)';
+      var url = 'https://gssmile3y-code.github.io/';
+      var text = '깨끗한 바람 (에어컨의 모든 것) 추천해요!\n광주·화순 에어컨·세탁기 완전 분해 세척 및 A/S\n문의: 010-4117-5900';
+      var full = text + '\n' + url;
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url }).catch(function(err) {
+          if (err && err.name === 'AbortError') return;
+          fallbackShare(btn, full);
+        });
+      } else {
+        fallbackShare(btn, full);
+      }
+    }
+    function fallbackShare(btn, full) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(function() {
+          var orig = btn.textContent;
+          btn.textContent = '✅ 링크 복사 완료! 카톡·문자에 붙여넣기 하세요';
+          setTimeout(function() { btn.textContent = orig; }, 3000);
+        }).catch(function() {
+          window.location.href = 'sms:?body=' + encodeURIComponent(full);
+        });
+      } else {
+        window.location.href = 'sms:?body=' + encodeURIComponent(full);
+      }
+    }
   </script>
 </body>
 </html>
