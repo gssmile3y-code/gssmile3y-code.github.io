@@ -1051,6 +1051,7 @@
 
       <div class="calc-group-title" id="mattressAnchor">매트리스 케어 <span style="font-size:0.8rem; font-weight:600; color:var(--accent);">무상체험 이벤트</span></div>
       <div class="calc-grid" id="mattressGrid"></div>
+      <button type="button" id="shareMattressBtn" onclick="shareMattress(this)" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px 16px;border-radius:12px;background:#f0fdfa;border:1.5px solid #0d9488;color:#0f766e;font-family:inherit;font-weight:800;font-size:0.9rem;cursor:pointer;box-sizing:border-box;">🛏️ 매트리스 무상케어 친구에게 공유하기 (카톡 · 문자)</button>
 
       <div class="quote-summary">
         <div class="summary-row">
@@ -1728,6 +1729,20 @@
         });
       } else {
         window.location.href = 'sms:?body=' + encodeURIComponent(full);
+      }
+    }
+    function shareMattress(btn) {
+      var title = '깨끗한 바람 · 매트리스케어 무상체험';
+      var url = 'https://gssmile3y-code.github.io/#mattressAnchor';
+      var text = '매트리스케어 무상체험 이벤트 추천해요!\n깨끗한 바람 (에어컨의 모든 것) · 광주·화순\n문의: 010-4117-5900';
+      var full = text + '\n' + url;
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url }).catch(function(err) {
+          if (err && err.name === 'AbortError') return;
+          fallbackShare(btn, full);
+        });
+      } else {
+        fallbackShare(btn, full);
       }
     }
   </script>
