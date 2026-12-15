@@ -1052,6 +1052,7 @@
       <div class="calc-group-title" id="mattressAnchor">매트리스 케어 <span style="font-size:0.8rem; font-weight:600; color:var(--accent);">무상체험 이벤트</span></div>
       <div class="calc-grid" id="mattressGrid"></div>
       <button type="button" id="shareMattressBtn" onclick="shareMattress(this)" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px 16px;border-radius:12px;background:#f0fdfa;border:1.5px solid #0d9488;color:#0f766e;font-family:inherit;font-weight:800;font-size:0.9rem;cursor:pointer;box-sizing:border-box;">🛏️ 매트리스 무상케어 친구에게 공유하기 (카톡 · 문자)</button>
+      <button type="button" id="mattressFormBtn" style="display:none;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,#0d9488,#0f766e);border:none;color:#ffffff;font-family:inherit;font-weight:800;font-size:0.92rem;cursor:pointer;box-sizing:border-box;">📝 매트리스 무상체험 신청서 작성하기 ›</button>
 
       <div class="quote-summary">
         <div class="summary-row">
@@ -1188,6 +1189,27 @@
           <div class="field field-full">
             <label for="custNote">선택 견적 및 요청사항</label>
             <textarea id="custNote" rows="2" placeholder="에어컨 모델이나 주차 여부 등 전달하실 내용을 적어주세요."></textarea>
+          </div>
+        </div>
+        <div id="mattressExtra" style="display:none; margin-bottom:14px; padding:14px; border-radius:14px; background:#f0fdfa; border:1px solid #99f6e4;">
+          <div style="font-weight:800; font-size:0.92rem; color:#0f766e;">🛏️ 매트리스 무상체험 정보</div>
+          <div style="font-size:0.78rem; color:#0f766e; opacity:0.85; margin:2px 0 10px;">사용 기간과 브랜드를 알려주시면 매트리스 상태에 맞춰 준비해 갑니다.</div>
+          <div class="form-grid" style="margin-bottom:0;">
+            <div class="field">
+              <label for="mattressYears">매트리스 사용 기간</label>
+              <select id="mattressYears">
+                <option value="">선택 안 함</option>
+                <option value="1년 미만">1년 미만</option>
+                <option value="1~3년">1~3년</option>
+                <option value="3~5년">3~5년</option>
+                <option value="5년 이상">5년 이상</option>
+                <option value="잘 모름">잘 모름</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mattressBrand">매트리스 브랜드 (선택)</label>
+              <input id="mattressBrand" type="text" placeholder="예: 시몬스, 에이스, 템퍼, 코웨이 등 (모르시면 비워두세요)" />
+            </div>
           </div>
         </div>
         <button type="submit" class="btn btn-primary">작성 내용 문자로 바로 보내기</button>
@@ -1424,6 +1446,13 @@
       });
     }
     setMode(localStorage.getItem('ac_active_mode') || 'clean');
+    const mattressFormBtn = document.getElementById('mattressFormBtn');
+    if (mattressFormBtn) {
+      mattressFormBtn.addEventListener('click', () => {
+        const booking = document.getElementById('booking');
+        if (booking) booking.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
 
     function formatWon(n) {
       return n.toLocaleString('ko-KR') + '원';
@@ -1491,6 +1520,10 @@
       });
 
       outdoorBox.style.display = hasAnyAc ? 'block' : 'none';
+      const mattressExtra = document.getElementById('mattressExtra');
+      if (mattressExtra) mattressExtra.style.display = (counts['mattress_free'] || 0) > 0 ? 'block' : 'none';
+      const mattressFormBtn = document.getElementById('mattressFormBtn');
+      if (mattressFormBtn) mattressFormBtn.style.display = (counts['mattress_free'] || 0) > 0 ? 'flex' : 'none';
       const summaryLocRow = document.getElementById('summaryLocRow');
       if (hasAnyAc) {
         summaryLocRow.style.display = 'flex';
@@ -1688,9 +1721,17 @@
       const locText = selectedLoc ? ` · 실외기: ${selectedLoc}` : '';
       const totalPhotos = photoBuckets.outdoor.length + photoBuckets.wall.length + photoBuckets.stand.length;
       const photoText = totalPhotos ? ` · 사진(실외기 ${photoBuckets.outdoor.length} / 벽걸이 ${photoBuckets.wall.length} / 스탠드 ${photoBuckets.stand.length})` : '';
+      const hasMattress = (counts['mattress_free'] || 0) > 0;
+      const yearsEl = document.getElementById('mattressYears');
+      const brandEl = document.getElementById('mattressBrand');
+      const mattressYears = hasMattress && yearsEl ? yearsEl.value : '';
+      const mattressBrand = hasMattress && brandEl ? brandEl.value.trim() : '';
+      const mattressText = hasMattress ? `\n매트리스 사용 기간: ${mattressYears || '미입력'}\n매트리스 브랜드: ${mattressBrand || '미입력'}` : '';
+      const mattressShort = hasMattress ? ` · 매트리스 ${mattressYears || '사용 기간 미입력'} / ${mattressBrand || '브랜드 미입력'}` : '';
 
       localStorage.setItem('last_booking_preview', JSON.stringify({
         name, phone, region, date, items, total,
+        mattress: hasMattress ? { years: mattressYears, brand: mattressBrand } : null,
         outdoorLoc: selectedLoc,
         photos: {
           outdoor: photoBuckets.outdoor.length,
@@ -1699,9 +1740,9 @@
         }
       }));
 
-      const smsBody = encodeURIComponent(`[깨끗한 바람 세척 예약]\n성함: ${name}\n연락처: ${phone}\n지역: ${region}\n희망일: ${date}\n내역: ${items} (${total})${selectedLoc ? '\n실외기: ' + selectedLoc : ''}`);
+      const smsBody = encodeURIComponent(`[깨끗한 바람 세척 예약]\n성함: ${name}\n연락처: ${phone}\n지역: ${region}\n희망일: ${date}\n내역: ${items} (${total})${selectedLoc ? '\n실외기: ' + selectedLoc : ''}${mattressText}`);
       const done = document.getElementById('formDone');
-      done.innerHTML = `<strong>${name}님, 예약 문의 내용이 정리되었습니다!</strong><br />선택 내역: ${items} (${total})${locText}${photoText} · ${region} · ${date}<br /><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="sms:010-4117-5900?body=${smsBody}" class="btn btn-primary" style="flex:1; min-width:160px; padding:10px 12px; font-size:0.88rem; text-align:center;">💬 문자로 바로 접수하기</a><a href="tel:010-4117-5900" class="btn btn-outline" style="flex:1; min-width:120px; padding:10px 12px; font-size:0.88rem; text-align:center;">📞 바로 전화하기</a></div>`;
+      done.innerHTML = `<strong>${name}님, 예약 문의 내용이 정리되었습니다!</strong><br />선택 내역: ${items} (${total})${locText}${photoText} · ${region} · ${date}${mattressShort}<br /><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><a href="sms:010-4117-5900?body=${smsBody}" class="btn btn-primary" style="flex:1; min-width:160px; padding:10px 12px; font-size:0.88rem; text-align:center;">💬 문자로 바로 접수하기</a><a href="tel:010-4117-5900" class="btn btn-outline" style="flex:1; min-width:120px; padding:10px 12px; font-size:0.88rem; text-align:center;">📞 바로 전화하기</a></div>`;
       done.classList.add('show');
       window.location.href = `sms:010-4117-5900?body=${smsBody}`;
     });
