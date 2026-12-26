@@ -284,7 +284,7 @@
 
   /* ── 메시지 문구 ── */
   function welcomeHtml() {
-    return '<div class="cwc-b-title">안녕하세요! 깨끗한 바람 상담 도우미입니다 ❄️</div>' +
+    return '<div class="cwc-b-title">안녕하세요! 깨끗한 바람 상담 도우미입니다</div>' +
       '<div class="cwc-b-txt">가격·예약·에러코드·소요시간·실습 코칭까지 24시간 바로 안내해 드려요.<br>아래 빠른 질문을 누르거나 궁금한 점을 입력해 주세요.</div>' +
       '<div class="cwc-b-note">깨끗한 바람 (에어컨의 모든 것) · 삼성 에어컨 AS 제휴파트너<br>24시간 상담 ' + TEL_LABEL + '</div>';
   }
@@ -454,7 +454,7 @@
     if (id.indexOf('p:') === 0) {
       var it = priceById(id.slice(2));
       if (!it) return;
-      addUser(it.name);
+      addUser(it.label);
       botSay(priceCardHtml(it));
       setChips(MAIN_CHIPS);
       return;
@@ -702,6 +702,15 @@
     window.addEventListener('resize', updateBottomOffset);
     window.addEventListener('orientationchange', function () { setTimeout(updateBottomOffset, 250); });
     window.addEventListener('load', updateBottomOffset);
+    setTimeout(updateBottomOffset, 300);
+    setTimeout(updateBottomOffset, 1200);
+    var barEl = document.querySelector('.sticky-bar');
+    if (barEl && window.MutationObserver) {
+      new MutationObserver(updateBottomOffset).observe(barEl, { attributes: true, attributeFilter: ['style', 'class'] });
+    }
+    if (barEl && window.ResizeObserver) {
+      new ResizeObserver(updateBottomOffset).observe(barEl);
+    }
   }
 
   if (document.readyState === 'loading') {
