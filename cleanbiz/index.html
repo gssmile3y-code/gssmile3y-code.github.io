@@ -179,7 +179,7 @@ section{scroll-margin-top:76px}
 .fld input{width:100%;height:48px;padding:0 13px;border:1.5px solid #CFE0E8;border-radius:12px;background:#FBFDFE;font-weight:600;font-size:15px;color:var(--ink)}
 .fld input:focus{outline:none;border-color:#0A6E8A;box-shadow:0 0 0 3px rgba(10,110,138,.14);background:#fff}
 .fld input::placeholder{color:#95AEBA;font-weight:500;font-size:14px}
-.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pfld{display:block}
 .pfld > span{display:block;font-size:12px;font-weight:700;color:#2F5664;margin-bottom:4px}
 .pin{position:relative}
@@ -500,7 +500,7 @@ section{scroll-margin-top:76px}
           </label>
 
           <div class="blk-label"><i>2</i>주요 가격 수정<small>단위: 원</small></div>
-          <div class="price-grid">
+          <div class="price-inputs">
             <label class="pfld"><span>벽걸이</span><span class="pin"><input class="price-in" id="pr-wall" type="number" min="0" step="1000" inputmode="numeric" value="100000"><span class="won">원</span></span></label>
             <label class="pfld"><span>스탠드</span><span class="pin"><input class="price-in" id="pr-stand" type="number" min="0" step="1000" inputmode="numeric" value="150000"><span class="won">원</span></span></label>
             <label class="pfld"><span>2in1</span><span class="pin"><input class="price-in" id="pr-twin" type="number" min="0" step="1000" inputmode="numeric" value="220000"><span class="won">원</span></span></label>
