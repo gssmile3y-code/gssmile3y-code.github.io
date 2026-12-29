@@ -1057,6 +1057,41 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
+    /* One-day stand practice session */
+    #oneday { padding: 24px 0 8px; }
+    #oneday .od-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    #oneday .od-badge { align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: #facc15; color: #0b2a36; font-size: 0.78rem; font-weight: 800; }
+    #oneday .od-title { margin: 0; font-family: 'Do Hyeon', 'Pretendard', sans-serif; font-size: 1.5rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1.35; }
+    #oneday .od-sub { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+    #oneday .od-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    #oneday .od-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    @media (min-width: 720px) {
+      #oneday .od-grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+    #oneday .od-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); }
+    #oneday .od-card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; }
+    #oneday .od-dl { margin: 0; }
+    #oneday .od-row { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    #oneday .od-row:last-child { border-bottom: none; }
+    #oneday .od-row dt { flex: 0 0 72px; font-size: 0.82rem; font-weight: 800; color: var(--primary); }
+    #oneday .od-row dd { margin: 0; flex: 1; min-width: 0; line-height: 1.55; }
+    #oneday .od-row dd a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    #oneday .od-fee { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 0.92rem; }
+    #oneday .od-fee strong { font-size: 1.1rem; font-weight: 900; color: var(--primary); }
+    #oneday .od-fee-note { font-size: 0.82rem; color: var(--text-muted); }
+    #oneday .od-account { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--surface-alt); display: flex; flex-direction: column; gap: 2px; }
+    #oneday .od-account span { font-size: 0.78rem; font-weight: 800; color: var(--primary); }
+    #oneday .od-account strong { font-size: 0.94rem; font-weight: 800; }
+    #oneday .od-prep { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+    #oneday .od-guide { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+    #oneday .od-guide summary { cursor: pointer; font-size: 0.94rem; font-weight: 800; }
+    #oneday .od-guide-body { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+    #oneday .od-guide img { width: 100%; max-width: 560px; height: auto; display: block; border: 1px solid var(--border); border-radius: 12px; }
+    #oneday .od-pdf { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 9px 14px; border-radius: 10px; background: var(--surface-alt); color: var(--primary); font-size: 0.84rem; font-weight: 800; text-decoration: none; }
+    #oneday .od-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    #oneday .od-btn { flex: 1 1 200px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 12px 18px; border-radius: 14px; font-size: 0.96rem; font-weight: 800; text-decoration: none; text-align: center; }
+    #oneday .od-btn-call { background: var(--primary); color: #ffffff; }
+    #oneday .od-btn-sms { background: #facc15; color: #0b2a36; }
   </style>
 </head>
 <body>
@@ -1074,6 +1109,7 @@
         <a href="#quote">견적 계산</a>
         <a href="#process">세척 과정</a>
         <a href="#faq">자주 묻는 질문</a>
+        <a href="#oneday">원데이 실습</a>
         <a href="#booking">예약 문의</a>
       </nav>
       <a href="tel:010-4117-5900" class="nav-call">전화 상담</a>
@@ -1491,6 +1527,51 @@
         </form>
       </section>
     </div>
+
+    <section id="oneday" aria-labelledby="onedayTitle">
+      <div class="od-head">
+        <span class="od-badge">원데이 실습 체험 · 스탠드 에어컨 집중</span>
+        <h2 class="od-title" id="onedayTitle">스탠드 에어컨 하루 완성 분해세척 원데이 실습 체험</h2>
+        <p class="od-sub">하루 6시간, 분해부터 고압세척·재조립·시운전까지 직접 해 보는 소수 정예 실습</p>
+      </div>
+      <div class="od-grid">
+        <div class="od-col">
+          <div class="od-card">
+            <h3>실습 개요</h3>
+            <dl class="od-dl">
+        <div class="od-row"><dt>진행</dt> <dd>깨끗한 바람 대표 임근수 · <a href="tel:01041175900">010-4117-5900</a></dd></div>
+        <div class="od-row"><dt>시간</dt> <dd>10:00~17:00 (실습 6시간, 점심 1시간 제외) ※ 상황에 따라 시간이 더 소요될 수 있습니다.</dd></div>
+        <div class="od-row"><dt>모집 인원</dt> <dd>회당 5명 소수 정예 (기판·커넥터 1:1 점검)</dd></div>
+        <div class="od-row"><dt>대상 기종</dt> <dd>일반형 스탠드 에어컨 집중 (국내 대표 모델)</dd></div>
+        <div class="od-row"><dt>분해 순서</dt> <dd><strong>필터 → 하단 → PCB → 전면 패널 → 본체</strong></dd></div>
+        <div class="od-row"><dt>장소</dt> <dd><a href="https://place.map.kakao.com/1768507368" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">전남광주통합특별시 화순군 화순읍 칠충로 116, 2층 202호 (화순 실습 공간)</a></dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="od-col">
+          <div class="od-card">
+            <h3>참가비</h3>
+            <p class="od-fee"><strong>일반 100,000원</strong> / <strong>당근 모임 회원 50,000원</strong> <span class="od-fee-note">(실습비·약품·장비 사용 포함)</span></p>
+            <div class="od-account"><span>입금 계좌</span><strong>카카오뱅크 3333-01-6461115 (예금주: 임근수)</strong></div>
+          </div>
+          <div class="od-card">
+            <h3>준비물</h3>
+            <p class="od-prep">편한 작업복, 여벌 옷, 미끄럼방지 신발 (장비·가대·약품·공구 현장 제공)</p>
+          </div>
+        </div>
+      </div>
+      <details class="od-guide">
+        <summary>📄 안내문 이미지 보기 · PDF 내려받기</summary>
+        <div class="od-guide-body">
+          <img src="oneday-stand-guide.png" width="1241" height="1754" loading="lazy" alt="스탠드 에어컨 하루 완성 분해세척 원데이 실습 체험 안내문">
+          <a class="od-pdf" href="https://gssmile3y-code.github.io/oneday-stand-guide.pdf" target="_blank" rel="noopener">📄 안내문 PDF 보기 ›</a>
+        </div>
+      </details>
+      <div class="od-actions">
+        <a class="od-btn od-btn-call" href="tel:01041175900">📞 전화 문의 010-4117-5900</a>
+        <a class="od-btn od-btn-sms" href="sms:010-4117-5900?body=%5B%EC%8A%A4%ED%83%A0%EB%93%9C%20%EC%97%90%EC%96%B4%EC%BB%A8%20%ED%95%98%EB%A3%A8%20%EC%99%84%EC%84%B1%20%EB%B6%84%ED%95%B4%EC%84%B8%EC%B2%99%20%EC%9B%90%EB%8D%B0%EC%9D%B4%20%EC%8B%A4%EC%8A%B5%20%EC%B2%B4%ED%97%98%20%EC%8B%A0%EC%B2%AD%5D%0A%EC%9D%B4%EB%A6%84%3A%20%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A%EC%B0%B8%EA%B0%80%20%EC%9D%B8%EC%9B%90%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EB%82%A0%EC%A7%9C%3A%20%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%3A%20">💬 문자로 신청하기</a>
+      </div>
+    </section>
 
     <section style="margin-top:18px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd;text-align:center;">
       <div style="font-weight:800;font-size:1rem;color:#0c4a6e;">지인에게 깨끗한 바람을 공유해 보세요</div>
